@@ -30,7 +30,7 @@ body {
   gap: 64px;
   max-width: 404px;
   margin: 0 auto;
-  padding: 120px 0 48px;
+  padding: 120px 0 64px;
   animation: fade-in 1s ease 0s 1 forwards;
 }
 
@@ -45,14 +45,29 @@ body {
   }
 }
 
-h1, h2 {
+h1, h2, h3 {
   font-weight: 600;
+}
+
+h1, h2 {
   margin-bottom: 1.125rem;
 }
 
 p + p,
 li + li {
   margin-top: 1.125rem;
+}
+
+.work p {
+  margin-top: 8px;
+}
+
+.projects h2 {
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: color-mix(in srgb, var(--text) 50%, transparent);
 }
 
 a {
