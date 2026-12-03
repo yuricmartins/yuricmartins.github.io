@@ -1,12 +1,16 @@
 :root {
   --background: #F3F2F0;
   --text: #000000;
+  --underline: 10%;
+  --underline-hover: 40%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0F0F0F;
     --text: #FFFFFF;
+    --underline: 20%;
+    --underline-hover: 40%;
   }
 }
 
@@ -28,7 +32,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 64px;
-  max-width: 404px;
+  max-width: 416px;
   margin: 0 auto;
   padding: 120px 0 64px;
   animation: fade-in 1s ease 0s 1 forwards;
@@ -59,7 +63,7 @@ li + li {
 }
 
 .work p {
-  margin-top: 8px;
+  margin-top: 1px;
 }
 
 .projects h2 {
@@ -75,13 +79,14 @@ a {
   text-decoration-line: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-  /* Text color at 10% when idle, 40% on hover */
-  text-decoration-color: color-mix(in srgb, currentColor 10%, transparent);
+  text-decoration-skip-ink: none;
+  /* Underline opacity, as a share of the text color, is set per color scheme above */
+  text-decoration-color: color-mix(in srgb, currentColor var(--underline), transparent);
   transition: text-decoration-color 300ms ease-out;
 }
 
 a:hover {
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor var(--underline-hover), transparent);
 }
 
 @media screen and (max-width: 600px) {
